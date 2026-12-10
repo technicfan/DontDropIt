@@ -10,6 +10,13 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+//? if >=26.4 {
+/*
+import java.util.List;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+*/
+//?}
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,8 +29,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class AbstractContainerScreenMixin_InterceptClose<T extends AbstractContainerMenu> extends Screen {
     @Shadow @Final protected T menu;
+    //? if >=26.4
+    /*@Shadow @Final private List<SlotGroup> slotGroups;*/
 
-    @Shadow protected abstract void slotClicked(Slot slot, int slotId, int button, ClickType actionType);
+    @Shadow protected abstract void slotClicked(
+            //? if <26.4 {
+            Slot slot,
+            //?} else {
+            /*SlotWidget slotWidget,*/
+            //?}
+            int invSlot, int button, ClickType actionType);
 
     private AbstractContainerScreenMixin_InterceptClose() {
         super(Component.empty());
@@ -64,13 +79,27 @@ public abstract class AbstractContainerScreenMixin_InterceptClose<T extends Abst
             targetInvId = playerInventory.getSlotWithRemainingSpace(cursorStack);
         if (targetInvId >= 0) {
             // locate handler slot ID that matches the target inventory slot ID
+            //? if <26.4 {
             Slot targetSlot = null;
             for (Slot slot : menu.slots) {
+            //?} else {
+            /*
+            SlotWidget targetSlot = null;
+            for (SlotGroup group : slotGroups) {
+                for (SlotWidget slotWidget : group.children()) {
+                    Slot slot = slotWidget.slot();
+            */
+            //?}
                 if (slot.container == playerInventory && slot.getContainerSlot() == targetInvId) {
+                    //? if <26.4
                     targetSlot = slot;
+                    //? if >=26.4
+                    /*targetSlot = slotWidget;*/
                     break;
                 }
             }
+            //? if >=26.4
+            /*}*/
             if (targetSlot == null)
                 return;
             slotClicked(targetSlot, -1, 0, ClickType.PICKUP);

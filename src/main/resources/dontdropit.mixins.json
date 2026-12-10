@@ -9,7 +9,6 @@
         "KeyboardHandlerMixin",
         "MinecraftMixin",
         "MouseHandlerMixin",
-        "abstractcontainerscreen.AbstractContainerScreenAccessor",
         "abstractcontainerscreen.AbstractContainerScreenMixin_HooksAndMisc",
         "abstractcontainerscreen.AbstractContainerScreenMixin_InterceptClose",
         "abstractcontainerscreen.AbstractContainerScreenMixin_InterceptMouse"
