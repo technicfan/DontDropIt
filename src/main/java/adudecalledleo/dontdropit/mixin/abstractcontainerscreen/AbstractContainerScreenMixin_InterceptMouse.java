@@ -54,9 +54,9 @@ public abstract class AbstractContainerScreenMixin_InterceptMouse<T extends Abst
     //? if <=26.2 {
     private static final String SLOT_CLICKED = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ClickType;)V";
     //?} else if 26.3 {
-    /*private static final String SLOT_CLICKED = "slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ClickType;)V";*/
+    /*private static final String SLOT_CLICKED = "slotClicked(Lnet/minecraft/world/inventory/Slot;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ContainerInput;)V";*/
     //?} else {
-    /*private static final String SLOT_CLICKED = "slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;ILnet/minecraft/client/input/MouseButtonEvent;Lnet/minecraft/world/inventory/ClickType;)V";*/
+    /*private static final String SLOT_CLICKED = "slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V";*/
     //?}
 
     private AbstractContainerScreenMixin_InterceptMouse() {
